@@ -8,7 +8,7 @@ The application converts natural-language queries into structured search queries
 
 Finding relevant prospects across multiple platforms manually can be time-consuming.
 
-This project automates the initial prospect discovery process. Users can submit a query such as:
+This project automates the initial prospect discovery process. Users can submit queries such as:
 
 - Football lovers in Washington DC in USA
 - Digital marketing agency owners in New York USA
@@ -18,7 +18,19 @@ This project automates the initial prospect discovery process. Users can submit 
 
 The system analyzes the query, generates platform-specific search queries, searches publicly indexed web results, extracts relevant profiles, and returns structured prospect information.
 
-## 2. Key Features
+## 2. Live Demo
+
+**Live API:** https://ai-prospect-discovery-2z48.onrender.com
+
+**Interactive API Documentation:** https://ai-prospect-discovery-2z48.onrender.com/docs
+
+**Health Check:** https://ai-prospect-discovery-2z48.onrender.com/health
+
+**GitHub Repository:** https://github.com/arushii17/ai-prospect-discovery
+
+The application is deployed using Render.
+
+## 3. Key Features
 
 - **Natural Language Query Understanding:** Extracts audience, interest, location, and target type using an LLM.
 - **Multi-Platform Search:** Generates search queries for Google-indexed results from LinkedIn, X, YouTube, Instagram, Facebook, and Threads.
@@ -31,7 +43,7 @@ The system analyzes the query, generates platform-specific search queries, searc
 - **REST API:** Provides a FastAPI endpoint with Pydantic request and response validation.
 - **Error Handling:** Handles individual search failures without necessarily terminating the entire discovery process.
 
-## 3. Technology Stack
+## 4. Technology Stack
 
 | Technology | Purpose |
 |---|---|
@@ -46,7 +58,7 @@ The system analyzes the query, generates platform-specific search queries, searc
 | RapidFuzz | Fuzzy matching dependency |
 | Uvicorn | ASGI server |
 
-## 4. System Architecture
+## 5. System Architecture
 
 The application follows a modular service-based architecture.
 
@@ -80,7 +92,7 @@ flowchart TD
 9. Location and target-type filters are applied.
 10. The final results are cached and returned as JSON.
 
-## 5. Project Structure
+## 6. Project Structure
 
 ```text
 ai-prospect-discovery/
@@ -109,14 +121,13 @@ ai-prospect-discovery/
 ├── tests/
 │   └── __init__.py
 │
-├── .env
 ├── .gitignore
 ├── requirements.txt
 ├── LLM_COMPARISON.md
 └── README.md
 ```
 
-## 6. Installation and Setup
+## 7. Installation and Setup
 
 ### Prerequisites
 
@@ -129,12 +140,10 @@ ai-prospect-discovery/
 ### Step 1: Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ai-prospect-discovery.git
+git clone https://github.com/arushii17/ai-prospect-discovery.git
 
 cd ai-prospect-discovery
 ```
-
-Replace `YOUR_USERNAME` with your GitHub username.
 
 ### Step 2: Create a virtual environment
 
@@ -177,7 +186,7 @@ The application will be available at:
 
 `http://127.0.0.1:4000`
 
-## 7. API Documentation
+## 8. API Documentation
 
 FastAPI automatically generates interactive API documentation.
 
@@ -187,9 +196,9 @@ FastAPI automatically generates interactive API documentation.
 | `GET /health` | Health check |
 | `POST /prospect-discovery` | Discover prospects from a natural-language query |
 
-Interactive documentation:
+**Local documentation:** `http://127.0.0.1:4000/docs`
 
-`http://127.0.0.1:4000/docs`
+**Live documentation:** https://ai-prospect-discovery-2z48.onrender.com/docs
 
 ### POST /prospect-discovery
 
@@ -201,7 +210,7 @@ Interactive documentation:
 }
 ```
 
-**Sample response:**
+**Illustrative response:**
 
 ```json
 {
@@ -235,7 +244,7 @@ Interactive documentation:
 
 *The response above is illustrative and does not represent verified real prospects.*
 
-## 8. Supported Search Platforms
+## 9. Supported Search Platforms
 
 The query generator currently creates searches targeting the following sources:
 
@@ -255,37 +264,36 @@ The query generator currently creates searches targeting the following sources:
 
 Email and WhatsApp are currently search-query categories; they are not separate verified contact-extraction modules in the API response.
 
-## 9. Testing
+## 10. Testing
 
-The application has been tested using five required natural-language queries.
+The application has been tested against the five required natural-language queries:
 
-| Test case | Query | Prospects returned |
-|---|---|---:|
-| 1 | Football lovers in Washington DC in USA | 1 |
-| 2 | Digital marketing agency owners in New York USA | 5 |
-| 3 | Startup founders in London UK | 6 |
-| 4 | Cricket lovers in Ahmedabad India | 4 |
-| 5 | Restaurant owners in Dubai UAE | 4 |
+| Test case | Query |
+|---|---|
+| 1 | Football lovers in Washington DC in USA |
+| 2 | Digital marketing agency owners in New York USA |
+| 3 | Startup founders in London UK |
+| 4 | Cricket lovers in Ahmedabad India |
+| 5 | Restaurant owners in Dubai UAE |
 
-**Total candidates returned across the five tests: 20.**
+All five queries were submitted to the deployed API through Swagger UI and returned successful HTTP 200 responses.
 
-These counts represent results from one test run, not a guarantee of repeatable search results. Public search indexes and ranking can change.
+The number of prospects returned can vary because public search indexes and ranking change over time.
 
-### Running the test script
+### Testing the API
+
+1. Open the live Swagger documentation.
+2. Select `POST /prospect-discovery`.
+3. Click **Try it out**.
+4. Enter a natural-language query.
+5. Click **Execute**.
+6. Inspect the JSON response and HTTP status code.
+
+### Running the test script locally
 
 ```bash
 py test_all_queries.py
 ```
-
-### Testing the API
-
-1. Start the FastAPI application.
-2. Open `/docs`.
-3. Select `POST /prospect-discovery`.
-4. Click **Try it out**.
-5. Enter a query.
-6. Click **Execute**.
-7. Inspect the JSON response.
 
 ### Caching verification
 
@@ -302,7 +310,7 @@ CACHE HIT: startup founders in london uk
 
 The current cache is in-memory and resets when the application process restarts.
 
-## 10. LLM Provider Research
+## 11. LLM Provider Research
 
 A separate comparison of OpenAI, Google Gemini, and Anthropic Claude has been documented.
 
@@ -310,18 +318,47 @@ See:
 
 [LLM_COMPARISON.md](LLM_COMPARISON.md)
 
-The comparison includes:
+The research covers:
 
 - Model selection
-- Published API pricing
+- API pricing
 - Estimated token consumption
 - Cost per request
 - Proposed benchmarking methodology
 - Cost optimization strategies
 
-The three shortlisted models have not yet been integrated or benchmarked in this implementation. The current query analyzer uses Backboard.
+The three shortlisted providers have not been integrated or benchmarked in this implementation. The current query analyzer uses Backboard.
 
-## 11. Limitations
+## 12. Deployment
+
+The API is deployed on Render.
+
+| Resource | URL |
+|---|---|
+| Live application | https://ai-prospect-discovery-2z48.onrender.com |
+| Swagger documentation | https://ai-prospect-discovery-2z48.onrender.com/docs |
+| Health check | https://ai-prospect-discovery-2z48.onrender.com/health |
+| GitHub repository | https://github.com/arushii17/ai-prospect-discovery |
+
+The deployment uses the following commands:
+
+**Build command:**
+
+```bash
+pip install -r requirements.txt
+```
+
+**Start command:**
+
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port $PORT
+```
+
+The Backboard and Tavily API keys are configured as environment variables in the hosting platform.
+
+Note: The free hosting instance may spin down after inactivity, resulting in a delay when the service is accessed again.
+
+## 13. Limitations
 
 The application relies on publicly indexed search results, so some limitations apply:
 
@@ -337,7 +374,7 @@ The application relies on publicly indexed search results, so some limitations a
 
 The API should therefore be treated as a prospect discovery and candidate identification tool, not a verified contact database.
 
-## 12. Privacy and Responsible Data Collection
+## 14. Privacy and Responsible Data Collection
 
 This project is designed around publicly accessible information.
 
@@ -347,7 +384,7 @@ This project is designed around publicly accessible information.
 - Publicly indexed information should be used responsibly and in accordance with applicable privacy laws and platform terms.
 - Prospects should be independently verified before business outreach.
 
-## 13. Future Improvements
+## 15. Future Improvements
 
 Potential improvements include:
 
@@ -360,15 +397,14 @@ Potential improvements include:
 - Adding structured public email and phone extraction with validation.
 - Exposing relevance scores and supporting evidence in an extended API response.
 - Benchmarking multiple LLM providers using identical test inputs.
-- Deploying the API to a cloud hosting platform.
 
-## 14. Author
+## 16. Author
 
 **Developed as part of the Python Practical Test – AI-Powered Multi-Platform Prospect Discovery API.**
 
-GitHub: `https://github.com/arushii17`
+GitHub: https://github.com/arushii17
 
-LinkedIn: `https://www.linkedin.com/in/arushi-bhat-579197287/`
+LinkedIn: https://www.linkedin.com/in/arushi-bhat-579197287/
 
 ---
 
