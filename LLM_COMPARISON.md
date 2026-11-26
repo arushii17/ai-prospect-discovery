@@ -34,24 +34,25 @@ Three providers and their models have been shortlisted:
 | Google | Gemini 3.1 Flash-Lite | `gemini-3.1-flash-lite` |
 | Anthropic | Claude Haiku 5.5 | `claude-haiku-5-5` |
 
-These models are suitable candidates for evaluating lightweight tasks such as classification, extraction, and routing.
+These models are candidates for lightweight tasks such as classification, extraction, and query understanding.
 
 ## 3. API pricing comparison
 
-Standard paid API pricing per one million tokens:
+Standard paid API pricing per one million tokens, based on the providers' published pricing pages as of the research date:
 
 | Provider | Model | Input price | Output price |
 |---|---|---:|---:|
-| OpenAI | GPT-6 Luna | $0.10 | $0.50 |
+| OpenAI | GPT-6 Luna | $0.05 | $0.25 |
 | Google | Gemini 3.1 Flash-Lite | $0.25 | $1.50 |
 | Anthropic | Claude Haiku 5.5 | $0.10 | $0.50 |
 
 **Pricing notes:**
 
 - Prices are in USD per one million tokens.
-- These are standard paid-tier rates, not subscription prices.
-- Google also offers a free tier, subject to model availability and usage limits. Its free-tier data usage terms differ from its paid tier.
-- Pricing may change. Recheck official documentation before production deployment.
+- These are standard paid API rates, not subscription prices.
+- Google offers a free tier for eligible models, subject to usage limits and separate data-use terms.
+- The comparison excludes batch pricing, prompt caching, and other optional pricing modes.
+- Pricing and model availability may change. Recheck official documentation before production deployment.
 
 ### Official pricing references
 
@@ -74,13 +75,13 @@ Formula:
 
 Input cost:
 
-`1000 × 0.10 / 1000000 = $0.0001`
+`1000 × 0.05 / 1000000 = $0.00005`
 
 Output cost:
 
-`200 × 0.50 / 1000000 = $0.0001`
+`200 × 0.25 / 1000000 = $0.00005`
 
-Total estimated cost: **$0.0002 per request**
+Total estimated cost: **$0.00010 per request**
 
 ### Google – Gemini 3.1 Flash-Lite
 
@@ -90,7 +91,7 @@ Input cost:
 
 Output cost:
 
-`200 × 1.50 / 1000000 = $0.0003`
+`200 × 1.50 / 1000000 = $0.00030`
 
 Total estimated cost: **$0.00055 per request**
 
@@ -98,19 +99,19 @@ Total estimated cost: **$0.00055 per request**
 
 Input cost:
 
-`1000 × 0.10 / 1000000 = $0.0001`
+`1000 × 0.10 / 1000000 = $0.00010`
 
 Output cost:
 
-`200 × 0.50 / 1000000 = $0.0001`
+`200 × 0.50 / 1000000 = $0.00010`
 
-Total estimated cost: **$0.0002 per request**
+Total estimated cost: **$0.00020 per request**
 
 ### Cost summary
 
 | Model | Cost per request | Cost for 1,000 requests |
 |---|---:|---:|
-| GPT-6 Luna | $0.00020 | $0.20 |
+| GPT-6 Luna | $0.00010 | $0.10 |
 | Gemini 3.1 Flash-Lite | $0.00055 | $0.55 |
 | Claude Haiku 5.5 | $0.00020 | $0.20 |
 
@@ -126,8 +127,8 @@ The calculation excludes Tavily search charges, hosting, network costs, and any 
 | Structured JSON output | Supported | Supported | Supported |
 | Response latency | Not measured | Not measured | Not measured |
 | Classification accuracy | Not measured | Not measured | Not measured |
-| Cost efficiency | Low estimated cost | Higher estimated cost | Low estimated cost |
-| Context window | 1.05M tokens | Check selected model documentation | 1M tokens |
+| Cost efficiency | Lowest estimated cost | Highest estimated cost | Moderate estimated cost |
+| Context window | Verify model documentation | Verify model documentation | Verify model documentation |
 
 **Important:** This is a technical capability and pricing comparison. The three providers have not yet been benchmarked inside this project. No measured accuracy or latency ranking is claimed.
 
@@ -171,9 +172,11 @@ This helps identify whether a model struggles with audience identification, loca
 
 ## 7. Recommendation
 
-GPT-6 Luna and Claude Haiku 5.5 are the most economical candidates based on the listed standard token prices.
+GPT-6 Luna has the lowest estimated standard token cost among the three shortlisted models based on the assumptions in this comparison.
 
-Gemini 3.1 Flash-Lite is another suitable candidate, although its estimated cost for the assumed request is higher.
+Claude Haiku 5.5 is another economical candidate, particularly for classification and extraction workloads.
+
+Gemini 3.1 Flash-Lite is also suitable for lightweight data-processing tasks, although its estimated cost for the assumed request is higher.
 
 The final model selection should depend on:
 
@@ -218,3 +221,11 @@ A lightweight model is sufficient for the query-analysis stage, which extracts a
 However, the quality of prospect discovery also depends on public search results, profile extraction, evidence-based relevance filtering, location matching, and duplicate detection.
 
 The recommended approach is to benchmark all three shortlisted providers using identical inputs before selecting a model for production use.
+
+---
+
+**Research sources:**
+
+- OpenAI API Pricing: https://developers.openai.com/api/docs/pricing
+- Google Gemini API Pricing: https://ai.google.dev/gemini-api/docs/pricing
+- Anthropic API Pricing: https://platform.claude.com/docs/en/about-claude/pricing
