@@ -366,9 +366,9 @@ Potential improvements include:
 
 **Developed as part of the Python Practical Test – AI-Powered Multi-Platform Prospect Discovery API.**
 
-GitHub: `YOUR_GITHUB_PROFILE`
+GitHub: `https://github.com/arushii17`
 
-LinkedIn: `YOUR_LINKEDIN_PROFILE`
+LinkedIn: `https://www.linkedin.com/in/arushi-bhat-579197287/`
 
 ---
 
